@@ -31,7 +31,7 @@ It still keeps the right count after every character:
 
 ## 2. Longer strings
 
-I trained on 20 characters and tested on up to 200 (3 runs of each, 2048 test strings, faint dots are single runs):
+I trained on 20 characters and tested on up to 200 (3 runs of each, 2048 test strings, faint dots are single runs). These tests used the same gates, trained on batches of strings:
 
 ![Accuracy falls as strings get longer](images/long_strings.png)
 
@@ -70,7 +70,7 @@ The proporn of the death the sentle the sently the son
 
 ## Writing Shakespeare
 
-`LSTMv2.py` trains a bigger `torch.nn.LSTM` (2 layers, 512 memory). My GPU run got to a training loss of 1.20 after 2000 steps. I haven't measured that one on unseen text, so some of it could be memorising. Starting from `q`, it wrote:
+`LSTMv2.py` trains a bigger `torch.nn.LSTM` (2 layers, 512 memory). It needs [Tiny Shakespeare](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt) saved as `data.txt`. My GPU run got to a training loss of 1.20 after 2000 steps. I haven't measured that one on unseen text, so some of it could be memorising. Starting from `q`, it wrote:
 
 ```
 question of the death,
@@ -80,14 +80,3 @@ As is the wanton as the people and the sea,
 ```
 
 The words are real and it looks like verse, but it doesn't mean anything.
-
-## Files
-
-| File | What it does |
-|---|---|
-| `LSTMv1.py` | The hand-built LSTM. Trains on brackets, then lets you type strings |
-| `LSTMv2.py` | The Shakespeare model. Trains, then writes from a prompt you type |
-
-Needs `torch`, and an NVIDIA GPU for `LSTMv2.py`. Save [Tiny Shakespeare](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt) as `data.txt` in this folder.
-
-The graphs and tables in sections 1 to 4 come from separate test scripts that aren't in this repo. They use the same gates as `LSTMv1.py`, but train on batches of strings instead of one at a time.
